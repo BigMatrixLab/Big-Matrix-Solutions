@@ -1,6 +1,6 @@
 # Store plan: one test product sold through the payment hub
 
-Date: 2026-11-27 · Status: built (code complete, not yet run: Node.js is not installed on the dev PC)
+Date: 2026-11-27 · Status: live on big-matrix.com (sandbox run passed locally; Cloudflare set up; first live 10 BDT purchase pending)
 
 ## Goal
 
