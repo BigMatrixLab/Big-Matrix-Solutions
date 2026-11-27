@@ -37,10 +37,21 @@ is sent by code; the team sends it by hand from Gmail.
 | D1 | Shown in the dashboard as `bm-payment-hubproduction` (ID `950ef34f-…`, which matches `wrangler.jsonc`; only the display name differs). The `products` table holds only `scriptor`. |
 
 **Note (left as is by decision, 2026-11-27):** the hub's store keys and the Scriptor secret are
-plain-text variables, and there is an extra `ipn_listener*` route. Payments work, so these stay
-as they are. This plan never redeploys the hub (the hub changes are a D1 row and a new Secret
-added in the dashboard), so it doesn't touch either. If the hub is ever deployed from the repo
-with `wrangler deploy`, keep in mind that this replaces the dashboard's plain-text variables.
+plain-text variables. If the hub is ever deployed from the repo with `wrangler deploy`, keep in
+mind that this replaces the dashboard's plain-text variables.
+
+`big-matrix.com/ipn_listener*` is **not** stray: it is the IPN URL saved in the SSLCOMMERZ merchant
+panel (`https://big-matrix.com/ipn_listener/`), and the live hub forwards it to
+`/payment/sslcz/ipn`. That alias was only in the deployed code; it is now in the Payment repo too
+(`hub/src/index.ts`, with a test, and the route in `wrangler.jsonc`).
+
+**Open issue (2026-11-27): live payments stay PENDING.** SSLCOMMERZ's live Validation and
+Transaction Query APIs answer `APIConnect: FAILED` (authentication failed) for store
+`bigmatrix0live`, though the Session API accepts the same keys. The first live purchase
+(`BMS261127154215BE53E4`, bKash, 10 BDT) is paid at SSLCOMMERZ but PENDING in the hub. Asked
+SSLCOMMERZ (integration@sslcommerz.com) to enable API access. Once fixed, re-run the hub's
+reconciliation for that tran_id (POST `tran_id` to `/payment/sslcz/cancel`; the hub asks
+SSLCOMMERZ and only marks what SSLCOMMERZ reports) and it becomes PAID.
 
 ## Decisions
 
