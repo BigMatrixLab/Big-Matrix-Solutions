@@ -23,6 +23,15 @@ MAILTRAP_API_TOKEN=
 # CONTACT_FROM_EMAIL=contact@big-matrix.com
 # CONTACT_FROM_NAME=Big-Matrix Solutions
 
+# Store checkout (functions/api/store). The payment hub from the Payment repo,
+# run locally with `npm run dev` in Payment/hub. The secret is the same value as
+# PRODUCT_STORE_SECRET in Payment/hub/.dev.vars. Production: Pages dashboard.
+PAYMENT_HUB_URL=http://localhost:8787/payment
+PAYMENT_HUB_SECRET=
+# Where the hub sends customers back after paying (default https://big-matrix.com).
+# Locally it must be the dev server, and on the hub's local allowlist:
+STORE_SITE_URL=http://localhost:3000
+
 # Used in the auto-reply signature.
 # SITE_URL=https://big-matrix.com
 # CONTACT_PHONE=+880 1339 870730

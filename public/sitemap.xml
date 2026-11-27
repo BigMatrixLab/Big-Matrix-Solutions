@@ -150,6 +150,10 @@
         <lastmod>2026-10-08</lastmod>
     </url>
     <url>
+        <loc>https://big-matrix.com/blog/digital-pathology-foundation-models-2026</loc>
+        <lastmod>2026-11-15</lastmod>
+    </url>
+    <url>
         <loc>https://big-matrix.com/blog/frontier-act-congress-federal-ai-oversight-explained</loc>
         <lastmod>2026-11-01</lastmod>
     </url>
@@ -160,6 +164,10 @@
     <url>
         <loc>https://big-matrix.com/blog/google-releases-gemini-4-argon-1m-output-tokens-cyber-defense</loc>
         <lastmod>2026-09-29</lastmod>
+    </url>
+    <url>
+        <loc>https://big-matrix.com/blog/ai-genomics-rare-disease-diagnostic-odyssey</loc>
+        <lastmod>2026-11-23</lastmod>
     </url>
     <url>
         <loc>https://big-matrix.com/blog/google-medical-ai-stack-medgemma-medasr-txgemma-amie</loc>
@@ -206,6 +214,10 @@
         <lastmod>2026-11-03</lastmod>
     </url>
     <url>
+        <loc>https://big-matrix.com/blog/how-mixture-of-experts-works</loc>
+        <lastmod>2026-11-19</lastmod>
+    </url>
+    <url>
         <loc>https://big-matrix.com/blog/how-transformers-work-a-practical-walkthrough</loc>
         <lastmod>2026-10-01</lastmod>
     </url>
@@ -224,6 +236,14 @@
     <url>
         <loc>https://big-matrix.com/blog/intelligence-explosion-paper-automating-ai-research</loc>
         <lastmod>2026-10-14</lastmod>
+    </url>
+    <url>
+        <loc>https://big-matrix.com/blog/mechanistic-interpretability-reaches-production</loc>
+        <lastmod>2026-11-21</lastmod>
+    </url>
+    <url>
+        <loc>https://big-matrix.com/blog/junior-developer-market-after-coding-agents</loc>
+        <lastmod>2026-11-25</lastmod>
     </url>
     <url>
         <loc>https://big-matrix.com/blog/kimi-k3-largest-open-weights-model</loc>
@@ -256,6 +276,10 @@
     <url>
         <loc>https://big-matrix.com/blog/microsoft-healthcare-ai-models-medimageinsight-biogpt</loc>
         <lastmod>2026-09-28</lastmod>
+    </url>
+    <url>
+        <loc>https://big-matrix.com/blog/multi-agent-orchestration-what-works</loc>
+        <lastmod>2026-11-17</lastmod>
     </url>
     <url>
         <loc>https://big-matrix.com/blog/musk-spacexai-pole-position-reality-check</loc>
@@ -312,5 +336,11 @@
     <url>
         <loc>https://big-matrix.com/blog/weathernext-3-learns-from-observations-not-forecasts</loc>
         <lastmod>2026-09-02</lastmod>
+    </url>
+    <url>
+        <loc>https://big-matrix.com/store</loc>
+    </url>
+    <url>
+        <loc>https://big-matrix.com/store/design-system</loc>
     </url>
 </urlset>

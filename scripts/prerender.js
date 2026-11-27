@@ -48,6 +48,16 @@ const routesFromSitemap = () =>
     [...fs.readFileSync(path.join(DIST, 'sitemap.xml'), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)]
         .map((m) => m[1].replace(SITE, '') || '/');
 
+/**
+ * Pages that must exist as real files but stay out of the sitemap (noindex).
+ * The payment hub sends customers straight to /checkout/complete after
+ * SSLCOMMERZ; without its own file that URL would get 404.html and a 404 status.
+ */
+const unlistedRoutes = () => {
+    const store = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'data', 'store.json'), 'utf8'));
+    return ['/checkout/complete', ...store.items.map((item) => `/checkout/${item.slug}`)];
+};
+
 const attr = (head, pattern) => {
     const match = head.match(pattern);
     return match ? match[1] : null;
@@ -101,7 +111,7 @@ const main = async () => {
     const { render } = await import(pathToFileURL(path.join(SSR_OUT, 'entry-server.js')).href);
     const template = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
 
-    const routes = routesFromSitemap();
+    const routes = [...routesFromSitemap(), ...unlistedRoutes()];
     const failed = [];
     for (const route of routes) {
         try {

@@ -7,6 +7,7 @@ const { company } = LEGAL;
 const COMPANY_LINKS = [
     { to: '/about', label: 'About Us' },
     { to: '/project', label: 'Products' },
+    { to: '/store', label: 'Store' },
     // Team is parked — /team now returns the 404 page. Restore when it is back.
     // { to: '/team', label: 'Team' },
     { to: '/blog', label: 'Insights' },

@@ -17,7 +17,11 @@ import { readFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 /** Pages Function modules to mount, as [url path, module path] pairs. */
-const ROUTES = [['/api/contact', '/functions/api/contact.js']];
+const ROUTES = [
+    ['/api/contact', '/functions/api/contact.js'],
+    ['/api/store/checkout', '/functions/api/store/checkout.js'],
+    ['/api/store/order', '/functions/api/store/order.js'],
+];
 
 /**
  * Minimal dotenv reader: `KEY=value`, `#` comments, optional wrapping quotes.
@@ -75,8 +79,11 @@ export function devApiPlugin() {
 
                     // Connect strips the mounted prefix from req.url, so rebuild
                     // the absolute URL the handler expects. The host matters:
-                    // the function compares it against the Origin header.
-                    const url = `http://${req.headers.host || 'localhost'}${urlPath}`;
+                    // the function compares it against the Origin header. Keep
+                    // the query string: /api/store/order reads ?tran_id=.
+                    const rest = req.url || '';
+                    const query = rest.includes('?') ? rest.slice(rest.indexOf('?')) : '';
+                    const url = `http://${req.headers.host || 'localhost'}${urlPath}${query}`;
 
                     const init = { method, headers: req.headers };
                     if (method !== 'GET' && method !== 'HEAD') {

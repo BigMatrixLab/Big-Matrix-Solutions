@@ -109,6 +109,24 @@ export const softwareApplication = (item) =>
         publisher: { '@id': ORG_ID },
     });
 
+/** A store item (src/data/store.json) with its price. */
+export const storeProduct = (item, path) => ({
+    '@type': 'Product',
+    name: item.name,
+    description: item.summary,
+    image: absolute(item.image),
+    brand: { '@id': ORG_ID },
+    url: `${SITE}${path}`,
+    offers: {
+        '@type': 'Offer',
+        price: item.price,
+        priceCurrency: 'BDT',
+        availability: 'https://schema.org/InStock',
+        seller: { '@id': ORG_ID },
+        url: `${SITE}${path}`,
+    },
+});
+
 export const website = () => ({
     '@type': 'WebSite',
     '@id': `${SITE}/#website`,

@@ -1,0 +1,26 @@
+{
+  "currency": "BDT",
+  "items": [
+    {
+      "slug": "design-system",
+      "name": "Big-Matrix Solutions Design System",
+      "shortName": "Design System",
+      "price": "10.00",
+      "format": "PDF",
+      "image": "/assets/images/store/design-system.svg",
+      "imageAlt": "Cover of the Big-Matrix Solutions Design System PDF, showing the colour palette, type specimen and button styles",
+      "summary": "The portable specification behind the Big-Matrix visual language: tokens, foundations, component recipes and a porting checklist, in one document.",
+      "description": "The same specification our team uses to build big-matrix.com. It explains the design intent, sets out the complete token set and layer architecture, and gives a recipe for every component, so you can rebuild the system in any codebase.",
+      "includes": [
+        "Design intent and the anti-patterns to avoid",
+        "Layer architecture and the complete token set",
+        "Foundations: type, colour, spacing and the dot-matrix canvas",
+        "Component recipes: buttons, cards, forms, navigation and more",
+        "Responsive strategy, motion and the accessibility contract",
+        "Component conventions, runtime dependencies and a porting checklist"
+      ],
+      "delivery": "Sent to your email within 1 working day of payment confirmation.",
+      "testNotice": "This product is used to test our online payment system."
+    }
+  ]
+}

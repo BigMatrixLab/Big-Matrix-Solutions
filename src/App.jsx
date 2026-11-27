@@ -38,6 +38,10 @@ const Faqs = lazy(() => import('./pages/Faqs'));
 const Mission = lazy(() => import('./pages/Mission'));
 const Contact = lazy(() => import('./pages/Contact'));
 const LegalPage = lazy(() => import('./pages/LegalPage'));
+const Store = lazy(() => import('./pages/Store'));
+const StoreProduct = lazy(() => import('./pages/StoreProduct'));
+const Checkout = lazy(() => import('./pages/Checkout'));
+const CheckoutComplete = lazy(() => import('./pages/CheckoutComplete'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 const Forbidden = lazy(() => import('./pages/Forbidden'));
 
@@ -103,6 +107,14 @@ function App() {
             <Route path="/privacy-policy" element={<LegalPage slug="privacy-policy" />} />
             <Route path="/refund-policy" element={<LegalPage slug="refund-policy" />} />
             <Route path="/delivery-policy" element={<LegalPage slug="delivery-policy" />} />
+
+            {/* Store: one digital product, paid through the payment hub
+                (functions/api/store). The hub returns customers to
+                /checkout/complete, which is matched before /checkout/:slug. */}
+            <Route path="/store" element={<Store />} />
+            <Route path="/store/:slug" element={<StoreProduct />} />
+            <Route path="/checkout/complete" element={<CheckoutComplete />} />
+            <Route path="/checkout/:slug" element={<Checkout />} />
 
             {/* Error pages. 403 and 500 are addressable so hosting rules and
                 internal tools can redirect to them; anything unmatched is a 404.

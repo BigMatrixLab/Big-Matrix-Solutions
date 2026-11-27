@@ -16,5 +16,7 @@ Allow: /
 
 # Preview mode reveals scheduled posts before their publish date.
 Disallow: /*?preview=
+# Checkout and payment result pages.
+Disallow: /checkout/
 
 Sitemap: https://big-matrix.com/sitemap.xml

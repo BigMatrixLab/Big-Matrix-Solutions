@@ -17,6 +17,7 @@ import './assets/css/bm-tokens.css'
 import './assets/css/bm-core.css'
 import './assets/css/bm-sections.css'
 import './assets/css/bm-ui.css'
+import './assets/css/bm-store.css'
 /* Dark-theme reconciliation. Last in the chain: it neutralises the few colours
    in the purchased template and third-party CSS that tokens cannot reach. */
 import './assets/css/bm-theme.css'

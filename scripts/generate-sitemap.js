@@ -51,6 +51,12 @@ const readContent = (dir) => {
         .filter((meta) => meta.slug);
 };
 
+/** Items sold in the store (src/data/store.json). */
+const storeItems = () => {
+    const file = join(root, 'src', 'data', 'store.json');
+    return existsSync(file) ? JSON.parse(readFileSync(file, 'utf-8')).items || [] : [];
+};
+
 /** Same rule as publishSchedule.isPublished: drafts out, future dates out,
  *  unparseable dates fail open. */
 const startOfToday = () => {
@@ -100,6 +106,7 @@ ${line('About Big-Matrix Solutions', '/about', 'who we are, what we offer and co
 ${line('Frequently asked questions', '/faqs', 'short answers about our products, payments, refunds, delivery and support')}
 ${line('Contact', '/contact', 'email, phone and registered office')}
 ${line('Careers', '/careers', 'open roles')}
+${line('Store', '/store', 'digital products, paid through SSLCOMMERZ and delivered by email')}
 
 ## Products
 
@@ -158,6 +165,11 @@ export function generateSitemap() {
         });
     }
 
+    // Store: the listing and one page per item. Checkout pages are noindex and
+    // stay out (scripts/prerender.js renders them from its own list).
+    add('/store');
+    storeItems().forEach((item) => add(`/store/${item.slug}`));
+
     const body = urls
         .map(({ path, lastmod }) => {
             const loc = `${SITE}${path}`;
@@ -186,6 +198,8 @@ Allow: /
 
 # Preview mode reveals scheduled posts before their publish date.
 Disallow: /*?preview=
+# Checkout and payment result pages.
+Disallow: /checkout/
 
 Sitemap: ${SITE}/sitemap.xml
 `;

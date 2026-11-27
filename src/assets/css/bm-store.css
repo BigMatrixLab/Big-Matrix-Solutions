@@ -1,0 +1,411 @@
+/* ==========================================================================
+   Store, checkout and payment result (src/pages/Store*.jsx, Checkout*.jsx).
+   Built only from bm-tokens, so the dark theme comes for free.
+   ========================================================================== */
+
+/* ---- Product cover (components/StoreCover.jsx) ---- */
+.bm-store-cover {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--bm-5);
+  aspect-ratio: 16 / 10;
+  padding: var(--bm-5);
+  overflow: hidden;
+  color: var(--bm-text-inv);
+  background-color: var(--bm-ink-bg);
+  background-image: var(--bm-grid-ink);
+  background-size: var(--bm-grid-size);
+  border-radius: var(--bm-r);
+}
+
+.bm-store-cover--large {
+  aspect-ratio: 4 / 5;
+  padding: var(--bm-6);
+  border-radius: var(--bm-r-lg);
+}
+
+/* Photo variant: the image fills the frame on a light mat in both themes. */
+.bm-store-cover--photo {
+  padding: 0;
+  aspect-ratio: 4 / 3;
+  background: var(--bm-surface-2);
+  border: 1px solid var(--bm-line);
+}
+
+.bm-store-cover--photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bm-store-cover--large.bm-store-cover--photo { aspect-ratio: 4 / 3; }
+
+.bm-store-cover__label {
+  font-family: var(--bm-font-mono) !important;
+  font-size: var(--bm-fs-label);
+  letter-spacing: var(--bm-track-label);
+  text-transform: uppercase;
+  color: var(--bm-accent-on-ink);
+}
+
+.bm-store-cover__title {
+  font-family: var(--bm-font-display) !important;
+  font-size: var(--bm-fs-h2);
+  font-weight: 700;
+  line-height: var(--bm-lh-tight);
+  letter-spacing: var(--bm-track-display);
+}
+
+.bm-store-cover--large .bm-store-cover__title { font-size: var(--bm-fs-display); }
+
+.bm-store-cover__swatches { display: flex; gap: 6px; }
+
+.bm-store-cover__swatches i {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--bm-line-ink);
+  border-radius: var(--bm-r-xs);
+}
+
+.bm-store-cover__swatches i:nth-child(1) { background: var(--bm-accent-fill); }
+.bm-store-cover__swatches i:nth-child(2) { background: #ffffff; }
+.bm-store-cover__swatches i:nth-child(3) { background: #6c6c6c; }
+.bm-store-cover__swatches i:nth-child(4) { background: var(--bm-ink-bg-2); }
+
+/* ---- Store listing ---- */
+.bm-store-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: var(--bm-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bm-store-card__media {
+  display: block;
+  padding: var(--bm-3);
+  border-bottom: 1px solid var(--bm-line);
+}
+
+.bm-store-card__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bm-4);
+  width: 100%;
+  margin-top: auto;
+  padding-top: var(--bm-3);
+}
+
+.bm-store-price {
+  font-family: var(--bm-font-mono) !important;
+  font-size: var(--bm-fs-h4);
+  font-weight: 600;
+  color: var(--bm-text);
+}
+
+.bm-store-price--large { font-size: var(--bm-fs-h2); }
+
+/* ---- Product page ---- */
+.bm-store-product {
+  display: grid;
+  grid-template-columns: minmax(260px, 420px) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(24px, 4vw, 64px);
+}
+
+.bm-store-product__body { display: grid; gap: var(--bm-5); min-width: 0; }
+.bm-store-product__body .bm-head__eyebrow { margin: 0; }
+
+.bm-store-product__lead {
+  margin: 0;
+  font-size: var(--bm-fs-lead);
+  line-height: var(--bm-lh-body);
+  color: var(--bm-text);
+}
+
+.bm-store-product__subhead {
+  margin: 0;
+  font-size: var(--bm-fs-h4);
+  letter-spacing: var(--bm-track-heading);
+}
+
+.bm-store-list {
+  display: grid;
+  gap: var(--bm-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bm-store-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--bm-3);
+  color: var(--bm-text-2);
+}
+
+.bm-store-list i { color: var(--bm-accent); line-height: 1.6; }
+
+.bm-store-facts {
+  display: grid;
+  margin: 0;
+  border-top: 1px solid var(--bm-line);
+}
+
+.bm-store-facts > div {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: var(--bm-4);
+  padding: var(--bm-3) 0;
+  border-bottom: 1px solid var(--bm-line);
+}
+
+.bm-store-facts dt,
+.bm-result__facts dt {
+  font-family: var(--bm-font-mono) !important;
+  font-size: var(--bm-fs-label);
+  font-weight: 400;
+  letter-spacing: var(--bm-track-label);
+  text-transform: uppercase;
+  color: var(--bm-text-3);
+  line-height: 1.8;
+}
+
+.bm-store-facts dd { margin: 0; color: var(--bm-text-2); }
+.bm-store-facts a { color: var(--bm-accent-ink); text-decoration: underline; }
+
+.bm-store-buy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--bm-5);
+}
+
+.bm-store-note {
+  display: flex;
+  gap: var(--bm-2);
+  margin: 0;
+  font-size: var(--bm-fs-xs);
+  color: var(--bm-text-3);
+}
+
+/* ---- Checkout ---- */
+.bm-checkout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 380px);
+  align-items: start;
+  gap: clamp(24px, 3vw, 48px);
+}
+
+.bm-checkout__title {
+  margin: 0 0 var(--bm-2);
+  font-size: var(--bm-fs-h4);
+  letter-spacing: var(--bm-track-heading);
+}
+
+.bm-checkout__hint {
+  margin: 0 0 var(--bm-5);
+  font-size: var(--bm-fs-sm);
+  color: var(--bm-text-3);
+}
+
+.bm-form__foot .bm-checkout__hint { margin: 0; }
+
+/* Compliance checkbox. A real, visible native checkbox: nothing styled away. */
+.bm-agree {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: var(--bm-3);
+  margin-top: var(--bm-5);
+  padding: var(--bm-4);
+  background: var(--bm-surface);
+  border: 1px solid var(--bm-line);
+  border-radius: var(--bm-r-sm);
+}
+
+.bm-agree.is-invalid { border-color: var(--bm-accent); }
+
+.bm-agree input {
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  accent-color: var(--bm-accent-fill);
+  cursor: pointer;
+}
+
+.bm-agree label {
+  font-size: var(--bm-fs-sm);
+  line-height: 1.55;
+  color: var(--bm-text);
+  cursor: pointer;
+}
+
+.bm-agree a {
+  color: var(--bm-accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.bm-agree .bm-field__error { grid-column: 2; margin-top: 0; }
+
+/* Disabled until the box is ticked: keep the accent fill, just dimmed. */
+.bm-button--accent[disabled],
+.bm-button--accent[disabled]:hover { background: var(--bm-orange-fill); cursor: not-allowed; }
+
+.bm-checkout__secure {
+  display: flex;
+  gap: var(--bm-2);
+  margin: var(--bm-5) 0 0;
+  font-size: var(--bm-fs-xs);
+  color: var(--bm-text-3);
+}
+
+.bm-checkout__summary {
+  display: grid;
+  gap: var(--bm-4);
+  padding: clamp(24px, 2.4vw, 36px);
+  background: var(--bm-surface);
+  border: 1px solid var(--bm-line);
+  border-radius: var(--bm-r-lg);
+}
+
+.bm-checkout__summary .bm-checkout__title { margin: 0; }
+
+.bm-checkout__line,
+.bm-checkout__total {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--bm-4);
+}
+
+.bm-checkout__line strong { display: block; font-size: var(--bm-fs-sm); }
+.bm-checkout__line small { color: var(--bm-text-3); font-size: var(--bm-fs-xs); }
+.bm-checkout__line > span { font-family: var(--bm-font-mono) !important; white-space: nowrap; }
+
+.bm-checkout__total {
+  padding-top: var(--bm-4);
+  border-top: 1px solid var(--bm-line-strong);
+}
+
+.bm-checkout__total strong {
+  font-family: var(--bm-font-mono) !important;
+  font-size: var(--bm-fs-h4);
+}
+
+.bm-checkout__note { margin: 0; font-size: var(--bm-fs-xs); color: var(--bm-text-3); }
+.bm-checkout__summary .bm-link { justify-self: start; }
+
+/* ---- Payment result ---- */
+.bm-result {
+  display: grid;
+  justify-items: start;
+  gap: var(--bm-4);
+  max-width: 720px;
+  padding: clamp(24px, 3vw, 48px);
+  background: var(--bm-bg);
+  border: 1px solid var(--bm-line);
+  border-top: 2px solid var(--bm-line-strong);
+  border-radius: var(--bm-r-lg);
+}
+
+.bm-result--ok { border-top-color: var(--bm-ok); }
+.bm-result--wait { border-top-color: var(--bm-warn); }
+.bm-result--bad { border-top-color: var(--bm-accent); }
+
+.bm-result__icon { font-size: 2rem; line-height: 1; }
+.bm-result--ok .bm-result__icon { color: var(--bm-ok); }
+.bm-result--wait .bm-result__icon { color: var(--bm-warn); }
+.bm-result--bad .bm-result__icon { color: var(--bm-accent); }
+
+.bm-result__title {
+  margin: 0;
+  font-size: var(--bm-fs-h3);
+  letter-spacing: var(--bm-track-heading);
+}
+
+.bm-result__text { margin: 0; color: var(--bm-text-2); }
+
+.bm-result__facts {
+  display: grid;
+  gap: 0;
+  width: 100%;
+  margin: 0;
+  border-top: 1px solid var(--bm-line);
+}
+
+.bm-result__facts > div {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: var(--bm-4);
+  padding: var(--bm-2) 0;
+  border-bottom: 1px solid var(--bm-line);
+}
+
+.bm-result__facts dd {
+  margin: 0;
+  font-family: var(--bm-font-mono) !important;
+  font-size: var(--bm-fs-sm);
+  overflow-wrap: anywhere;
+}
+
+.bm-result__sandbox {
+  margin: 0;
+  padding: var(--bm-1) var(--bm-3);
+  font-family: var(--bm-font-mono) !important;
+  font-size: var(--bm-fs-xs);
+  color: var(--bm-warn);
+  border: 1px solid currentColor;
+  border-radius: var(--bm-r-sm);
+}
+
+.bm-result__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--bm-5);
+  margin-top: var(--bm-2);
+}
+
+@media (max-width: 991px) {
+  .bm-store-product,
+  .bm-checkout { grid-template-columns: minmax(0, 1fr); }
+  .bm-store-product .bm-store-cover--large { max-width: 560px; }
+  .bm-store-product .bm-store-cover--large:not(.bm-store-cover--photo) { aspect-ratio: 16 / 10; }
+}
+
+@media (max-width: 575px) {
+  .bm-store-facts > div,
+  .bm-result__facts > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .bm-store-buy .bm-button { width: 100%; }
+}
+
+/* Checkout summary thumbnail; the name block takes the remaining width. */
+.bm-checkout__thumb {
+  flex: 0 0 auto;
+  width: 72px;
+  height: 54px;
+  object-fit: cover;
+  border: 1px solid var(--bm-line);
+  border-radius: var(--bm-r-sm);
+  background: var(--bm-surface-2);
+}
+
+.bm-checkout__line > div { flex: 1 1 auto; min-width: 0; }
+
+/* The site justifies paragraphs globally; in these narrow boxes that opens wide
+   gaps between words, so store text is set ragged-right. */
+.bm-store-card p,
+.bm-store-product p,
+.bm-store-list li,
+.bm-store-facts dd,
+.bm-checkout p,
+.bm-agree label,
+.bm-result p { text-align: left; hyphens: manual; }
